@@ -160,6 +160,9 @@ def check_repo(root: Path) -> list[str]:
         requirements(root)
     except ValueError as error:
         errors.append(str(error))
+    for pattern in project['project'].get('license-files', []):
+        if not any(path.is_file() for path in root.glob(pattern)):
+            errors.append(f'pyproject.toml lists the license file {pattern!r}, but no such file exists.')
     installer = root / INSTALLER_DIR / INSTALLER_SOURCE
     if not installer.is_file():
         errors.append(f'{INSTALLER_DIR}/{INSTALLER_SOURCE} is missing; every release is built from it.')
@@ -368,10 +371,14 @@ def write_notes(root: Path, version: str, wheel: Path, out_dir: Path, commit: st
     requires = project['project'].get('requires-python', '')
     python = f'Python {requires[2:]} or newer' if requires.startswith('>=') else f'Python {requires}'.strip()
     built = f'Built by Jenkins from commit `{commit}` after every check passed.' + (f' [Build log]({build_url})' if build_url else '')
+    licence = project['project'].get('license')  # a license expression such as MIT; read from pyproject.toml, never assumed
+    openness = (f'\n{product} is open-source software released under the {licence} License. '
+                'The source code and the full license text (the `LICENSE` file) are in this repository.\n'
+                if isinstance(licence, str) and licence else '')
     (out_dir / 'release-notes.md').write_text(f'''# {product} v{version} for Windows
 
 Requires {python}.
-
+{openness}
 ## Easy install
 1. Make a folder for SpareDrive, on your external drive if you like, and download `{INSTALLER_ASSET}` into it. It is the only file you need.
 2. Double-click it. It downloads this release's wheel from GitHub, checks it against the checksum built into the installer, and installs everything into that one folder: three shortcuts that you can see, and one hidden folder, `.sparedrive`, with the program, your settings and your household's files. It hides nothing else. It then offers to set up internet access (the Tailscale link and an optional Vercel launch page) and to start {product}.

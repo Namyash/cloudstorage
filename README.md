@@ -2,6 +2,8 @@
 
 SpareDrive turns spare storage connected to a Windows PC into a private file service for your household. The administrator chooses the storage folder, creates family and guest accounts, and assigns upload limits. Everyone uses a web browser to manage the files they have access to.
 
+SpareDrive is free, open-source software released under the [MIT License](LICENSE). You can read the source in this repository, run it, change it, and share it.
+
 [Download the Windows installer](https://github.com/Namyash/cloudstorage/releases/latest) · [Follow the setup guide](docs/SETUP.md)
 
 ## How it works
@@ -70,3 +72,7 @@ For a custom host settings file or port, run `python -m backend.host_server '.ru
 ### Automated releases
 
 The Jenkins multibranch pipeline checks pull requests and publishes tested builds from `main`. It runs source checks and unit tests, verifies and smoke-tests the wheel, and tests the generated installer. The GitHub release includes the wheel, `Install-SpareDrive.cmd`, and `SHA256SUMS.txt`. The pipeline advances the patch version from the latest release tag and uses the Jenkins credential `github-cloudstorage-credentials` to publish. [Pipeline](ci/Jenkinsfile) · [Jenkins setup](ci/jenkins/README.md)
+
+## License
+
+SpareDrive is open source under the [MIT License](LICENSE). Contributions and forks are welcome.
