@@ -73,6 +73,10 @@ For a custom host settings file or port, run `python -m backend.host_server '.ru
 
 The Jenkins multibranch pipeline checks pull requests and publishes tested builds from `main`. It runs source checks and unit tests, verifies and smoke-tests the wheel, and tests the generated installer. The GitHub release includes the wheel, `Install-SpareDrive.cmd`, and `SHA256SUMS.txt`. The pipeline advances the patch version from the latest release tag and uses the Jenkins credential `github-cloudstorage-credentials` to publish. [Pipeline](ci/Jenkinsfile) · [Jenkins setup](ci/jenkins/README.md)
 
+## Status and security notes
+
+SpareDrive is early beta software for Windows and needs Python 3.10 or newer. It has not had an independent security audit. Vault encryption protects personal files if a drive or database is copied, but the browser pages come from the host PC, so run it only on a PC you trust. Read the [security policy](SECURITY.md) for the details and how to report a problem.
+
 ## License
 
 SpareDrive is open source under the [MIT License](LICENSE). Contributions and forks are welcome.
